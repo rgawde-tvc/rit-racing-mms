@@ -114,8 +114,15 @@ export function PrintsPage() {
   const loadData = async () => {
     setLoading(true);
     const promises: Promise<unknown>[] = [
-      supabase.from('prints').select('*').order('created_at', { ascending: false }),
-      supabase.from('print_quantity_summary').select('*'),
+      supabase
+        .from('prints')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .then((res) => res),
+      supabase
+        .from('print_quantity_summary')
+        .select('*')
+        .then((res) => res),
     ];
     if (profile?.id) {
       promises.push(
@@ -124,6 +131,7 @@ export function PrintsPage() {
           .select('id, status')
           .eq('machinist_id', profile.id)
           .in('status', ['assigned', 'in_progress', 'awaiting_inspection'])
+          .then((res) => res)
       );
     }
 
