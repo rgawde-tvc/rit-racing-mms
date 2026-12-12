@@ -1,0 +1,23 @@
+project_id = "rit-racing-mms"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage", "graphql_public"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[functions.slack-dispatch]
+verify_jwt = true
+
+[functions.slack-interactions]
+verify_jwt = false
+
+[functions.google-drive-sync]
+verify_jwt = true
+
+[functions.scheduled-jobs]
+verify_jwt = false

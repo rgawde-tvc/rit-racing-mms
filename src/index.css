@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .panel {
+    @apply bg-rit-surface border border-rit-border rounded-sm;
+  }
+  .table-header {
+    @apply bg-rit-surfaceAlt/80 text-[11px] font-mono uppercase tracking-wider text-rit-muted border-b border-rit-border;
+  }
+  .input-field {
+    @apply w-full bg-rit-bg border border-rit-border rounded-sm px-2.5 py-2 text-rit-text placeholder:text-rit-muted/60 focus:outline-none focus:border-rit-orange;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-1.5 bg-rit-orange hover:bg-rit-orangeHover text-white font-mono font-semibold uppercase tracking-wide px-3 py-1.5 rounded-sm transition-colors disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-1.5 bg-rit-surfaceAlt hover:bg-rit-border text-rit-text border border-rit-border font-mono uppercase tracking-wide px-3 py-1.5 rounded-sm transition-colors disabled:opacity-50;
+  }
+  .btn-danger {
+    @apply inline-flex items-center gap-1.5 bg-red-950/70 hover:bg-red-900 text-red-200 border border-red-800 font-mono uppercase tracking-wide px-3 py-1.5 rounded-sm transition-colors disabled:opacity-50;
+  }
+}
